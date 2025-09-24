@@ -1,0 +1,24 @@
+{% extends "faculty/base.html" %}
+
+{% block title %}{{ object.name }}{% endblock %}
+
+{% block content %}
+  <h2>{{ object.name }}{% if object.code %} — {{ object.code }}{% endif %}</h2>
+  <p><strong>Координатор:</strong> {{ object.coordinator_name }} — {{ object.coordinator_contact }}</p>
+
+  <h5>Опис</h5>
+  <div>{{ object.description|linebreaks }}</div>
+
+  <h5 class="mt-4">Дисципліни</h5>
+  {% if object.disciplines_text %}
+    <ul>
+      {% for line in object.disciplines_text.splitlines %}
+        {% if line %}
+          <li>{{ line }}</li>
+        {% endif %}
+      {% endfor %}
+    </ul>
+  {% else %}
+    <p>Дисципліни ще не додані.</p>
+  {% endif %}
+{% endblock %}
