@@ -1,0 +1,44 @@
+{% extends "faculty/base.html" %}
+{% block title %}Головна — Факультет{% endblock %}
+{% block content %}
+  <div class="row">
+    <div class="col-md-8">
+      {% if home %}
+        <h1>{{ home.title }}</h1>
+      {% else %}
+        <h1>Факультет правничих наук</h1>
+      {% endif %}
+
+      <div class="mt-3">
+        {% if home and home.content %}
+          {{ home.content|linebreaks }}
+        {% else %}
+          <p></p>
+        {% endif %}
+      </div>
+    </div>
+
+    <div class="col-md-4">
+      <div class="card mb-3">
+        <div class="card-header">Контакти</div>
+        <div class="card-body">
+          {% if home and home.contacts %}
+            {{ home.contacts|linebreaks }}
+          {% else %}
+            <p>Тел: +38(044) 425 60 73<br>Email: law@ukma.edu.ua</p>
+          {% endif %}
+        </div>
+      </div>
+
+      <div class="card">
+        <div class="card-header">Швидкі посилання</div>
+        <div class="card-body">
+          <ul class="list-unstyled mb-0">
+            <li><a href="{% url 'program_list' %}">Спеціальності</a></li>
+            <li><a href="{% url 'department_list' %}">Кафедри</a></li>
+          </ul>
+        </div>
+      </div>
+    </div>
+  </div>
+{% endblock %}

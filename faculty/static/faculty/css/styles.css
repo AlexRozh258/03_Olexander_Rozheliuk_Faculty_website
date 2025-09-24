@@ -1,0 +1,4 @@
+/* faculty/static/faculty/css/styles.css */
+body { padding-bottom: 40px; }
+h1, h2 { margin-top: 0.5rem; margin-bottom: 1rem; }
+.card { box-shadow: 0 1px 3px rgba(0,0,0,0.05); }
